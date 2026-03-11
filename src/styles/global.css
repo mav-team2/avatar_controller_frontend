@@ -1,0 +1,78 @@
+/* ── Reset & Variables ─────────────────────────────────────────────── */
+
+:root {
+  --color-bg: #f0f4ff;
+  --color-surface: #ffffff;
+  --color-surface-alt: #e8eeff;
+  --color-text: #2d2d3f;
+  --color-text-muted: #8888aa;
+  --color-primary: #6c5ce7;
+  --color-primary-light: #a29bfe;
+  --color-accent: #fd79a8;
+  --color-success: #00cec9;
+  --color-warning: #fdcb6e;
+  --color-danger: #ff7675;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 24px rgba(108, 92, 231, 0.15);
+  --shadow-sm: 0 2px 12px rgba(108, 92, 231, 0.1);
+  --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --transition: 0.2s ease-out;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Prevent pull-to-refresh and overscroll */
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* ── Utility ──────────────────────────────────────────────────────── */
+
+.hidden {
+  display: none !important;
+}
+
+input, button {
+  font-family: var(--font);
+  font-size: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent context menu on long press */
+body * {
+  -webkit-touch-callout: none;
+}
