@@ -29,8 +29,9 @@ export function createWsClient(
 
     intentionalClose = false;
     setStatus('connecting');
-    const baseUrl = sessionStore.get()?.wsUrl || WS_URL;
-    const url = `${baseUrl}?token=${encodeURIComponent(token)}`;
+    const baseUrl = normalizeWsUrl(sessionStore.get()?.wsUrl || WS_URL);
+    const url = new URL(baseUrl);
+    url.searchParams.set('token', token);
 
     try {
       console.log(LOG.WS, 'Connecting to', baseUrl);
@@ -163,4 +164,26 @@ export function createWsClient(
   }
 
   return { connect, disconnect, send, isConnected };
+}
+
+function normalizeWsUrl(rawUrl: string): string {
+  const fallback = new URL(WS_URL);
+
+  try {
+    const url = new URL(rawUrl, fallback);
+    if (url.protocol !== 'ws:' && url.protocol !== 'wss:') {
+      return fallback.toString();
+    }
+    if ((url.protocol === 'ws:' || url.protocol === 'wss:') && (url.pathname === '' || url.pathname === '/')) {
+      url.pathname = fallback.pathname;
+    }
+
+    if (url.host !== fallback.host) {
+      return fallback.toString();
+    }
+
+    return url.toString();
+  } catch {
+    return fallback.toString();
+  }
 }
