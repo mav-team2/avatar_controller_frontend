@@ -2,7 +2,7 @@ import { INPUT_SEND_INTERVAL_MS, LOG } from '../config';
 import type { EventBus, JoystickData, ProtoHandler, WsClient } from '../types';
 
 /**
- * Subscribes to joystick events and sends InputMessages at ~15Hz.
+ * Subscribes to joystick events and sends InputMessages at 5Hz.
  * Skips sending when idle (dx=0, dy=0) after sending one final zero frame.
  */
 export function createInputSender(

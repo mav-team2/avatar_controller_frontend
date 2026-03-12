@@ -28,7 +28,7 @@ export const MSG = {
 } as const;
 
 // Input
-export const INPUT_SEND_INTERVAL_MS = 66; // ~15 Hz
+export const INPUT_SEND_INTERVAL_MS = 200; // 5 Hz
 export const JOYSTICK_MAX_RADIUS = 50;
 
 // Sprites
